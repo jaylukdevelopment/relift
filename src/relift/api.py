@@ -35,7 +35,7 @@ from .models import Risk, Target
 from .modules import ScanContext
 from .report import render_markdown, render_run_text
 from .runner import execute, make_plan
-from .scope import ScopeError, build_scope_document, load_scope
+from .scope import ScopeError, build_scope_document, default_operator, load_scope
 
 STATIC_FILES = {
     "/": ("app.html", "text/html; charset=utf-8"),
@@ -60,6 +60,8 @@ def static_root() -> Path:
 
 
 class ApiError(Exception):
+    """A request error carrying the HTTP status the UI should receive."""
+
     def __init__(self, message: str, status: int = 400):
         super().__init__(message)
         self.status = status
@@ -106,6 +108,8 @@ class Job:
 
 
 class DesktopState:
+    """Per-launch token, configuration and the small job registry."""
+
     def __init__(self, token: str):
         self.token = token
         self.jobs: dict[str, Job] = {}
@@ -195,8 +199,8 @@ def _init_scope(body: dict[str, Any], state: DesktopState) -> dict[str, Any]:
         engagement=engagement,
         hosts=hosts,
         denies=body.get("denied") or [],
-        authorized_by=str(body.get("authorized_by") or "Jay"),
-        organization=str(body.get("organization") or "Pixelcity"),
+        authorized_by=str(body.get("authorized_by") or default_operator()),
+        organization=str(body.get("organization") or ""),
         expires=datetime.now(timezone.utc) + timedelta(days=days),
         max_risk=max_risk,
         ports=body.get("ports") or (22, 80, 443, 5432, 3306, 6379, 27017, 1433, 9200),
@@ -446,6 +450,8 @@ RUN_ROUTES: dict[str, Callable[..., dict[str, Any]]] = {
 
 
 class Handler(BaseHTTPRequestHandler):
+    """One loopback request: static whitelist, token check, then a route."""
+
     server_version = "relift-desktop/" + __version__
     protocol_version = "HTTP/1.1"
 
@@ -597,6 +603,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 class DesktopServer(ThreadingHTTPServer):
+    """Threaded loopback server bound to ``127.0.0.1`` only."""
+
     daemon_threads = True
     allow_reuse_address = True
 

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -17,7 +17,8 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Security",
 ]
-license = { text = "Proprietary - all rights reserved" }
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
 # The engine, the CLI and the desktop backend are stdlib-only on purpose.
 dependencies = []
 
@@ -52,10 +53,6 @@ src = ["src", "tests"]
 # Deliberately small: correctness (F, E, W), import order (I), and the
 # bugbear/upgrade rules that have caught real defects here.
 select = ["E", "F", "W", "I", "B", "UP"]
-
-[tool.ruff.lint.per-file-ignores]
-# Modules must never raise; a bare swallow with a comment is the contract.
-"src/relift/modules/*.py" = ["S110"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

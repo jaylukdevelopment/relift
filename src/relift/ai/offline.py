@@ -29,6 +29,8 @@ CATEGORY_ADVICE = {
 
 
 class OfflineProvider(AIProvider):
+    """The rule-engine stand-in: always available, never makes a call."""
+
     id = "offline"
     kind = "none"
     model = "rule-engine"

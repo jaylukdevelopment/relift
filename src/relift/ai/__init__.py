@@ -50,6 +50,7 @@ def _instantiate(provider_id: str, settings: dict[str, Any]) -> AIProvider:
 
 
 def auto_provider(settings: dict[str, Any] | None = None) -> AIProvider:
+    """First reachable local daemon, then a keyed cloud provider, then offline."""
     cfg = settings or ai_settings()
     for provider_id in LOCAL_ORDER + CLOUD_ORDER:
         try:
@@ -65,6 +66,7 @@ def build_provider(
     name: str | None = None,
     settings: dict[str, Any] | None = None,
 ) -> AIProvider:
+    """Resolve a provider name, or auto-detect when it is empty."""
     cfg = settings if settings is not None else ai_settings()
     choice = str(name if name is not None else cfg.get("provider") or "").strip().lower()
     if choice in OFFLINE_NAMES:
@@ -103,6 +105,7 @@ def provider_report(settings: dict[str, Any] | None = None) -> list[dict[str, An
 
 
 def selected_provider_label(settings: dict[str, Any] | None = None) -> str:
+    """The label of the provider this machine would use; never raises."""
     try:
         return build_provider(None, settings).label
     except (ValueError, OSError):

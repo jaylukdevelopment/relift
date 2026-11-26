@@ -33,6 +33,7 @@ def _now() -> str:
 
 
 def default_audit_path() -> Path:
+    """``~/.relift/audit.jsonl``, or the path in ``RELIFT_AUDIT_FILE``."""
     override = os.environ.get("RELIFT_AUDIT_FILE")
     if override:
         return Path(override).expanduser()
@@ -40,6 +41,7 @@ def default_audit_path() -> Path:
 
 
 def runs_root(base: str | Path | None = None) -> Path:
+    """``./.relift-runs``, or ``$RELIFT_RUNS_DIR`` / an explicit base."""
     if base:
         return Path(base).expanduser()
     override = os.environ.get("RELIFT_RUNS_DIR")
@@ -126,4 +128,5 @@ def find_run(ref: str | None = None, base: str | Path | None = None) -> Path:
 
 
 def load_run(path: str | Path) -> dict[str, Any]:
+    """Read one stored run artefact."""
     return json.loads(Path(path).read_text(encoding="utf-8"))

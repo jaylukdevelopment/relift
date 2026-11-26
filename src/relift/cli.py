@@ -304,6 +304,7 @@ def _attack_scope_ports(args: argparse.Namespace, target: Target) -> tuple[int, 
 
 
 def utc_stamp() -> str:
+    """ISO-8601 UTC timestamp used in authored scope notes."""
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
@@ -312,8 +313,8 @@ def _build_parser() -> argparse.ArgumentParser:
         prog="relift",
         description="Pixelcity red-team orchestrator for authorized infrastructure testing.",
         epilog="examples:\n"
-               "  relift attack pixelcity.dev            scope + run, safe tier\n"
-               "  relift attack pixelcity.dev --dry-run  plan only, nothing sent\n"
+               "  relift attack lab.example.com            scope + run, safe tier\n"
+               "  relift attack lab.example.com --dry-run  plan only, nothing sent\n"
                "  relift scan https://host --scope s.json --execute\n"
                "  relift list --search cors             find a technique\n"
                "Every technique is listed by 'relift list'. Nothing runs "
@@ -366,8 +367,12 @@ def _build_parser() -> argparse.ArgumentParser:
     p_init.add_argument("--host", action="append", metavar="HOST")
     p_init.add_argument("--deny", action="append", metavar="HOST")
     p_init.add_argument("--out", default="scope.json")
-    p_init.add_argument("--authorized-by", default="Jay")
-    p_init.add_argument("--organization", default="Pixelcity")
+    p_init.add_argument(
+        "--authorized-by",
+        default=None,
+        help="who signed off (default: the current OS user)",
+    )
+    p_init.add_argument("--organization", default="", help="organisation (optional)")
     p_init.add_argument("--expires", metavar="ISO8601")
     p_init.add_argument("--max-risk", default="safe", choices=["passive", "safe"])
     p_init.add_argument("--ports", metavar="LIST")
@@ -440,8 +445,12 @@ def _build_parser() -> argparse.ArgumentParser:
         "--scope",
         help="use an existing scope instead of authoring one for this target",
     )
-    p_attack.add_argument("--authorized-by", default="Jay")
-    p_attack.add_argument("--organization", default="Pixelcity")
+    p_attack.add_argument(
+        "--authorized-by",
+        default=None,
+        help="who signed off (default: the current OS user)",
+    )
+    p_attack.add_argument("--organization", default="", help="organisation (optional)")
     p_attack.add_argument("--expires", metavar="ISO8601")
     _add_analyst_flags(p_attack)
     p_attack.add_argument("--json", action="store_true")
@@ -806,10 +815,10 @@ def _cmd_init_scope(args: argparse.Namespace) -> int:
     print()
     print(f"wrote scope {cyan(str(path))}")
     print(f"  engagement  {document['engagement']}")
-    print(
-        f"  authorised  {document['authorized_by']} "
-        f"({document['organization']})"
-    )
+    who = document["authorized_by"]
+    if document["organization"]:
+        who += f" ({document['organization']})"
+    print(f"  authorised  {who}")
     print(f"  expires     {document['expires']}")
     print(f"  max risk    {document['max_risk']}")
     print(f"  allowed     {', '.join(document['allowed_hosts'])}")
@@ -1144,6 +1153,7 @@ def _dispatch(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Parse the command line and dispatch; returns the process exit code."""
     _fix_streams()
     parser = _build_parser()
     args = parser.parse_args(argv)

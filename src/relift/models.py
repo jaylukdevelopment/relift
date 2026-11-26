@@ -33,6 +33,8 @@ RISK_RANK = {
 
 
 class Severity(str, Enum):
+    """How much a finding matters, independent of the technique's risk tier."""
+
     INFO = "info"
     LOW = "low"
     MEDIUM = "medium"

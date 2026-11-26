@@ -229,6 +229,18 @@ def test_build_scope_document_expands_localhost_to_both_families():
     assert "::1" in document["allowed_hosts"]
 
 
+def test_build_scope_document_signs_as_the_current_operator(monkeypatch):
+    monkeypatch.setattr("relift.scope.getpass.getuser", lambda: "lab-owner")
+    document = build_scope_document(engagement="unit")
+    assert document["authorized_by"] == "lab-owner"
+    assert document["organization"] == ""
+
+
+def test_build_scope_document_keeps_an_explicit_authoriser():
+    document = build_scope_document(engagement="unit", authorized_by="Ada")
+    assert document["authorized_by"] == "Ada"
+
+
 def test_build_scope_document_is_loadable(tmp_path):
     document = build_scope_document(
         engagement="round-trip", hosts=["10.10.10.0/24"], ports=[80, 443]

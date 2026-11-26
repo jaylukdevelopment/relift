@@ -60,6 +60,8 @@ minor.
 
 ### Added
 
+- `docs/12-LICENSE.md`: what the AGPL permits, what it requires, and why a
+  network-copyleft licence fits a tool that must stay auditable.
 - `docs/11-FAQ.md`: install failures, scope refusals, missing techniques at a
 depth, and where every artefact lives.
 - `tests/test_docs.py`: every relative documentation link resolves, every document
@@ -70,8 +72,9 @@ depth, and where every artefact lives.
 
 ### Changed
 
-- The repository is public and source-available; `LICENSE` spells out the limited
-  permission, and the module docstring no longer calls the build internal.
+- **Relicensed to AGPL-3.0-or-later.** Relift is open source: the source-available
+  terms are gone, contributions arrive under the same licence, and `LICENSE`,
+  `pyproject.toml` and the package metadata all say so.
 - `docs/06-CLI-REFERENCE.md` matches the code again: depth `4` excludes external
   tools, `init-scope` defaults to `127.0.0.1` and `::1`, the `relift list` sample
   puts the count line where the code prints it, and argparse's own `2` is
@@ -201,6 +204,8 @@ depth, and where every artefact lives.
 - Single-file CLI builds for Linux and Windows, a portable `.pyz`, and an
   sdist/wheel.
 
+[Unreleased]: https://github.com/jaylukdevelopment/relift/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/jaylukdevelopment/relift/releases/tag/v0.4.0
 [0.3.0]: https://github.com/jaylukdevelopment/relift/releases/tag/v0.3.0
 [0.2.0]: https://github.com/jaylukdevelopment/relift/releases/tag/v0.2.0
 [0.1.0]: https://github.com/jaylukdevelopment/relift/releases/tag/v0.1.0

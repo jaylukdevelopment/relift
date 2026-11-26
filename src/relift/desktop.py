@@ -44,6 +44,7 @@ def app_dir() -> Path:
 
 
 def window_state_path() -> Path:
+    """Where the remembered window geometry lives."""
     return app_dir() / "desktop-window.json"
 
 
@@ -263,6 +264,7 @@ def launch(
     splash: bool = True,
     debug: bool = False,
 ) -> int:
+    """Serve the console and show a window (or browser) until it is closed."""
     try:
         server, _token = build_server(port)
     except OSError as exc:

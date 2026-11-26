@@ -27,15 +27,15 @@ recorded in every run artefact and every audit line.
 ```json
 {
   "engagement": "homelab-2026-11",
-  "authorized_by": "Jay",
-  "organization": "Pixelcity",
+  "authorized_by": "Your Name",
+  "organization": "Your Lab",
   "acknowledge_authorization": true,
   "expires": "2026-12-31T23:59:59Z",
   "allowed_hosts": [
     "127.0.0.1",
     "localhost",
     "10.10.10.0/24",
-    "*.lab.pixelcity.dev"
+    "*.lab.example.com"
   ],
   "denied_hosts": ["10.10.10.1"],
   "max_risk": "safe",
@@ -121,7 +121,7 @@ Every run appends to `~/.relift/audit.jsonl`:
 ```json
 {"ts":"2026-11-07T12:00:01+00:00","event":"authorize","engagement":"homelab-2026-11",
  "target":"http://127.0.0.1:8080","decision":"allow","scope_sha256":"9f2c…",
- "authorized_by":"Jay"}
+ "authorized_by":"Your Name"}
 ```
 
 Recorded: engagement, target, decision, scope hash, profile, module executions,

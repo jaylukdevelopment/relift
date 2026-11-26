@@ -7,6 +7,7 @@ packet leaves the machine.
 
 from __future__ import annotations
 
+import getpass
 import ipaddress
 import json
 import socket
@@ -33,6 +34,18 @@ class ScopeError(RuntimeError):
 
 def _now() -> datetime:
     return datetime.now(timezone.utc)
+
+
+def default_operator() -> str:
+    """Name recorded on a scope when the caller did not name one.
+
+    A public build must not sign a stranger's engagement with the maintainer's
+    name, so the fallback is the OS user running the command.
+    """
+    try:
+        return getpass.getuser() or "operator"
+    except (KeyError, OSError):
+        return "operator"
 
 
 def _parse_when(value: Any) -> datetime:
@@ -354,8 +367,8 @@ def load_scope(path: str | Path) -> Scope:
 def offline_scope(
     path: Path,
     engagement: str = "local codebase",
-    authorized_by: str = "Jay",
-    organization: str = "Pixelcity",
+    authorized_by: str | None = None,
+    organization: str = "",
 ) -> Scope:
     """An in-memory scope for techniques that read local files and nothing else.
 
@@ -371,7 +384,7 @@ def offline_scope(
         path=Path(path),
         digest=sha256(f"code:{path}".encode("utf-8", "replace")).hexdigest(),
         engagement=engagement,
-        authorized_by=authorized_by,
+        authorized_by=authorized_by or default_operator(),
         organization=organization,
         expires=when,
         allowed_raw=["local"],
@@ -392,8 +405,8 @@ def build_scope_document(
     engagement: str,
     hosts: Iterable[str] = (),
     denies: Iterable[str] = (),
-    authorized_by: str = "Jay",
-    organization: str = "Pixelcity",
+    authorized_by: str | None = None,
+    organization: str = "",
     expires: datetime | None = None,
     max_risk: Risk = Risk.SAFE,
     ports: Iterable[int] = DEFAULT_PORTS,
@@ -413,7 +426,7 @@ def build_scope_document(
     when = expires or (_now() + timedelta(days=30))
     return {
         "engagement": engagement,
-        "authorized_by": authorized_by,
+        "authorized_by": authorized_by or default_operator(),
         "organization": organization,
         "acknowledge_authorization": True,
         "expires": when.isoformat(timespec="seconds"),

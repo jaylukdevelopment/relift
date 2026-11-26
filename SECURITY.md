@@ -7,7 +7,7 @@ ones below matter most.
 
 | Version | Supported |
 |---|---|
-| `0.2.x` | yes |
+| `0.4.x` | yes |
 | older | no |
 
 While the project is pre-`1.0`, only the latest minor receives fixes.

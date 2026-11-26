@@ -19,6 +19,7 @@ def post_json(
     timeout: float,
     headers: dict[str, str] | None = None,
 ) -> dict:
+    """POST a JSON body and decode a JSON reply; every failure is an AIError."""
     data = json.dumps(payload).encode("utf-8")
     request = urllib.request.Request(url, data=data, method="POST")
     request.add_header("Content-Type", "application/json")
@@ -46,6 +47,7 @@ def post_json(
 
 
 def reachable(url: str, timeout: float = 3.0) -> bool:
+    """A cheap readiness probe for a provider endpoint."""
     try:
         with urllib.request.urlopen(url, timeout=timeout) as response:
             return 200 <= response.status < 300
@@ -61,6 +63,8 @@ def _normalise(url: str, fallback: str) -> str:
 
 
 class OllamaProvider(AIProvider):
+    """Ollama on loopback; ``OLLAMA_HOST`` overrides the base URL."""
+
     id = "ollama"
     kind = "local"
     model = "qwen2.5-coder:7b"
@@ -143,12 +147,16 @@ class OpenAICompatibleProvider(AIProvider):
 
 
 class LMStudioProvider(OpenAICompatibleProvider):
+    """LM Studio's OpenAI-compatible server on loopback."""
+
     id = "lmstudio"
     kind = "local"
     endpoint = "http://127.0.0.1:1234/v1"
 
 
 class LlamaCppProvider(OpenAICompatibleProvider):
+    """llama.cpp's OpenAI-compatible server on loopback."""
+
     id = "llamacpp"
     kind = "local"
     endpoint = "http://127.0.0.1:8080/v1"

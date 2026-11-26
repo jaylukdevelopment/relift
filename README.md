@@ -5,7 +5,7 @@ A [Pixelcity](https://pixelcity.dev) tool. Built and maintained by **Jay**.
 
 [![ci](https://github.com/jaylukdevelopment/relift/actions/workflows/ci.yml/badge.svg)](https://github.com/jaylukdevelopment/relift/actions/workflows/ci.yml)
 [![release](https://github.com/jaylukdevelopment/relift/actions/workflows/release.yml/badge.svg)](https://github.com/jaylukdevelopment/relift/releases)
-[![license: source-available](https://img.shields.io/badge/license-source--available-blue.svg)](LICENSE)
+[![license: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
 
 [pixelcity.dev/lab/relift](https://pixelcity.dev/lab/relift) · [download](https://pixelcity.dev/lab/relift/download) · [documentation](https://pixelcity.dev/lab/relift/docs)
 
@@ -353,24 +353,31 @@ catalogue, it never emits shell commands, and it never sees credentials. Details
 | [`docs/09-SITE.md`](docs/09-SITE.md) | The public page and how it relates to the tool |
 | [`docs/10-RELEASES.md`](docs/10-RELEASES.md) | Versioning, tag flow, assets, installer, checksums |
 | [`docs/11-FAQ.md`](docs/11-FAQ.md) | First-run problems, scope refusals, where the data lives |
+| [`docs/12-LICENSE.md`](docs/12-LICENSE.md) | What the AGPL permits, requires and does not change |
 
 Also: [`docs/README.md`](docs/README.md) (index and reading order),
 [`SECURITY.md`](SECURITY.md) (private reporting and safe harbour),
 [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CHANGELOG.md`](CHANGELOG.md).
 
-## Status
+## Status and license
 
-`v0.4.0` — public and **source-available**, not open source. The repository is
-readable and issues are open, while the [licence](LICENSE) stays all rights
-reserved until the authorisation model and the catalogue have been hardened. The
-intent is to relicense once that bar is met; until then, running it against your
-own infrastructure is welcome, redistributing it is not.
+The current tree is public and **open source** under the
+[GNU Affero General Public License v3.0 or later](LICENSE). You may run, read,
+modify, redistribute and use it commercially; if you serve a modified version to
+other people over a network, they must be able to get its source. The tagged
+`v0.4.0` release predates the change and stays under the terms it shipped with;
+the next tag is the first AGPL release.
+
+[`docs/12-LICENSE.md`](docs/12-LICENSE.md) is the plain-English version. The
+safety policy did not change with the licence: the scope gate, the
+no-destructive-capability rule and the authorised-use-only warning are product
+decisions, not permissions a licence can grant.
 
 ## Credits
 
 - **Developer:** Jay — architecture, engine, modules, AI layer
 - **Company:** Pixelcity
-- **License:** Proprietary (see `LICENSE`)
+- **License:** AGPL-3.0-or-later (see [`LICENSE`](LICENSE))
 
 Built for people who would rather know what their own servers look like from the
 outside than find out from someone else.

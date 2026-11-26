@@ -1,14 +1,14 @@
 {
   "engagement": "homelab-2026-11",
-  "authorized_by": "Jay",
-  "organization": "Pixelcity",
+  "authorized_by": "Your Name",
+  "organization": "Your Lab",
   "acknowledge_authorization": true,
   "expires": "2026-12-31T23:59:59Z",
   "allowed_hosts": [
     "127.0.0.1",
     "localhost",
     "10.10.10.0/24",
-    "*.lab.pixelcity.dev"
+    "*.lab.example.com"
   ],
   "denied_hosts": [
     "10.10.10.1"

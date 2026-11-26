@@ -9,6 +9,8 @@ from .local import OpenAICompatibleProvider, post_json
 
 
 class OpenAIProvider(OpenAICompatibleProvider):
+    """OpenAI's hosted API; key from ``OPENAI_API_KEY``."""
+
     id = "openai"
     kind = "cloud"
     endpoint = "https://api.openai.com/v1"
@@ -20,6 +22,8 @@ class OpenAIProvider(OpenAICompatibleProvider):
 
 
 class OpenRouterProvider(OpenAICompatibleProvider):
+    """OpenRouter's gateway to many hosted models."""
+
     id = "openrouter"
     kind = "cloud"
     endpoint = "https://openrouter.ai/api/v1"
@@ -31,6 +35,8 @@ class OpenRouterProvider(OpenAICompatibleProvider):
 
 
 class GroqProvider(OpenAICompatibleProvider):
+    """Groq's hosted inference API."""
+
     id = "groq"
     kind = "cloud"
     endpoint = "https://api.groq.com/openai/v1"
@@ -42,6 +48,8 @@ class GroqProvider(OpenAICompatibleProvider):
 
 
 class AnthropicProvider(AIProvider):
+    """Anthropic's Messages API; key from ``ANTHROPIC_API_KEY``."""
+
     id = "anthropic"
     kind = "cloud"
     endpoint = "https://api.anthropic.com/v1"

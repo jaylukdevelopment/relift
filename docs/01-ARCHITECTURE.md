@@ -165,8 +165,8 @@ the scope file — never credentials, never bodies.
 
 ## 7. Extension points
 
-- **New technique** → subclass `Module`, add a `sitecustomize`-free entry in
-  `modules/__init__.py:MODULES`, add an `AttackSpec` to `catalog.py`. Nothing else.
+- **New technique** → subclass `Module`, add it to `modules/__init__.py:MODULES`,
+  add an `AttackSpec` to `catalog.py`. Nothing else.
 - **New external tool** → build an argv template in the module, gate on
   `shutil.which`, record the resolved version in the execution.
 - **New AI provider** → subclass `AIProvider` in `ai/local.py` or `ai/cloud.py`,

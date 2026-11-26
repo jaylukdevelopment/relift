@@ -28,6 +28,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
 
 
 def config_candidates(explicit: str | None = None) -> list[Path]:
+    """Config paths in precedence order; later files win."""
     paths: list[Path] = []
     if explicit:
         paths.append(Path(explicit).expanduser())
@@ -78,6 +79,7 @@ def ai_settings(config: dict[str, Any] | None = None) -> dict[str, Any]:
 
 
 def scan_settings(config: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Profile and timeout from the config, with defaults applied."""
     cfg = ((config if config is not None else load_config()).get("scan") or {})
     return {
         "profile": str(cfg.get("profile") or "safe"),

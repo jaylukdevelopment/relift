@@ -18,6 +18,7 @@ cut.
 | [`09-SITE.md`](09-SITE.md) | The public page and how it relates to the tool |
 | [`10-RELEASES.md`](10-RELEASES.md) | Versioning, tag flow, release assets, installer, checksum verification |
 | [`11-FAQ.md`](11-FAQ.md) | Install failures, scope refusals, missing techniques, where the data lives |
+| [`12-LICENSE.md`](12-LICENSE.md) | The AGPL in practice: reuse, obligations, contributions, trademarks |
 
 ## Reading order
 

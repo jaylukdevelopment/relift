@@ -565,6 +565,7 @@ DEFAULT_PROFILE = "safe"
 
 
 def spec(attack_id: str) -> AttackSpec:
+    """One catalogue entry by id; a miss names the command that lists them."""
     try:
         return CATALOG[attack_id]
     except KeyError:
@@ -575,11 +576,13 @@ def spec(attack_id: str) -> AttackSpec:
 
 
 def categories() -> list[str]:
+    """Categories that currently have at least one technique, in order."""
     seen = {s.category for s in _SPECS}
     return [c for c in CATEGORY_ORDER if c in seen]
 
 
 def all_specs() -> list[AttackSpec]:
+    """Every catalogue entry, in definition order."""
     return list(_SPECS)
 
 
@@ -623,6 +626,7 @@ def select(
 
 
 def summary_line() -> str:
+    """The one-line technique count printed under the banner."""
     total = len(_SPECS)
     ready = sum(1 for s in _SPECS if s.implemented and not s.external)
     ext = sum(1 for s in _SPECS if s.implemented and s.external)

@@ -17,11 +17,12 @@ import urllib.request
 from dataclasses import dataclass, field
 from typing import Any
 
+from .. import __version__
 from ..models import Finding, Severity
 from ..scope import Scope
 
 MAX_BODY = 64 * 1024
-USER_AGENT = "Relift/0.1 (+authorized-assessment; pixelcity)"
+USER_AGENT = f"Relift/{__version__} (+authorized-assessment; pixelcity)"
 
 
 class MissingTool(RuntimeError):
@@ -34,6 +35,8 @@ class MissingInput(RuntimeError):
 
 @dataclass
 class HttpResponse:
+    """One HTTP exchange, kept as raw evidence for modules to read."""
+
     url: str
     status: int = 0
     headers: dict[str, str] = field(default_factory=dict)

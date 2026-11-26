@@ -8,8 +8,8 @@ relift [--version] [--no-color] [--config PATH] <command> [target] [flags]
 `--target`; both are the same value and neither changes the scope gate.
 
 ```
-relift attack pixelcity.dev
-relift attack pixelcity.dev --depth 3 --dry-run
+relift attack lab.example.com
+relift attack lab.example.com --depth 3 --dry-run
 relift scan https://lab.internal --scope scope.json --execute
 ```
 
@@ -125,7 +125,7 @@ paths and runs no traffic against a target.
 
 ```bash
 relift doctor
-relift doctor pixelcity.dev      # also check that the name resolves
+relift doctor lab.example.com    # also check that the name resolves
 relift doctor --json
 ```
 
@@ -175,8 +175,8 @@ relift init-scope --engagement db-lab --host 127.0.0.1 \
 | `--expires ISO` | +30 days | expiry timestamp |
 | `--ports LIST` | common set | comma-separated ports |
 | `--allow-intrusive` | off | sets `max_risk: intrusive` and `allow_intrusive: true` together |
-| `--authorized-by` | `Jay` | who signed off |
-| `--organization` | `Pixelcity` | organisation |
+| `--authorized-by` | current OS user | who signed off |
+| `--organization` | empty | organisation, optional |
 | `--notes` | — | free text copied into the scope |
 | `--force` | off | overwrite an existing file |
 
@@ -246,8 +246,8 @@ nmap/nuclei scans need depth `5`. Names work too: `--depth quiet`, `passive`,
 | `--dry-run` | off | authorise and print the plan, then stop without a request |
 | `--scope S` | — | use this scope instead of authoring one |
 | `--expires ISO` | +24 hours | expiry written into the authored scope |
-| `--authorized-by` | `Jay` | who signed off |
-| `--organization` | `Pixelcity` | organisation |
+| `--authorized-by` | current OS user | who signed off |
+| `--organization` | empty | organisation, optional |
 | `--ports LIST` | common set + the target's port | port set for the sweep and the scope |
 | `--db-creds FILE` | — | credentials you already hold (depth 4+) |
 | `--sqli-url` / `--sqli-param` (aliases `--param-url` / `--param`) | — | the one parameter the injection, traversal and redirect probes may touch (depth 4+) |

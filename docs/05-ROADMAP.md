@@ -94,7 +94,7 @@ critical/high finding carrying proof; `relift code` finds a real CVE with its fi
 version; and a run against pixelcity.dev lists 32 techniques with 26 tested and the
 rest explained. Met.
 
-## v0.3.1 — Breadth
+## v0.5 — Breadth
 
 **Theme:** internal network, not just one URL.
 
@@ -114,7 +114,7 @@ rest explained. Met.
 **Exit:** a /24 sweep stays inside the budget, every host gets its own plan and
 artefact, and two sweeps a week apart produce a diff a human can act on.
 
-## v0.4 — Analyst quality
+## v0.6 — Analyst quality
 
 **Theme:** the AI should be interesting, not merely present.
 
@@ -128,7 +128,7 @@ artefact, and two sweeps a week apart produce a diff a human can act on.
 **Exit:** the injection suite passes for all providers; a model that fails schema
 validation falls back instead of guessing.
 
-## v0.5 — Hardening
+## v0.7 — Hardening
 
 - [ ] Fault injection: module raises, DNS fails mid-run, provider dies
 - [ ] Windows path/encoding pass for the host audit (currently Linux-only by design)
@@ -143,7 +143,7 @@ and a malformed database frame produces a finding, not a traceback.
 ## v1.0 — Release decision
 
 - [ ] External review of `03-RULES-OF-ENGAGEMENT.md`
-- [ ] Relicense (Apache-2.0 vs AGPL-3.0 — Jay's call)
+- [x] Relicensed to AGPL-3.0-or-later; the source-available terms are gone
 - [ ] CONTRIBUTING with the tier-D exclusion stated as policy
 - [ ] Public docs site or a very good README
 

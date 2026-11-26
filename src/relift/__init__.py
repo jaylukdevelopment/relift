@@ -1,8 +1,8 @@
-"""Relift — Pixelcity red-team orchestration CLI.
+"""Relift — Pixelcity scope-gated red-team orchestration CLI.
 
 Author : Jay
 Company: Pixelcity
-License: Source-available, proprietary; see LICENSE. Public, not open source.
+License: AGPL-3.0-or-later; see LICENSE. Copyright (c) 2026 Jay (Pixelcity).
 
 The engine (catalog, scope, modules, runner, report) has no dependency on the
 ``ai`` package. Removing ``relift.ai`` leaves a fully working scanner.

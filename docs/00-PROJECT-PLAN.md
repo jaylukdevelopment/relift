@@ -5,10 +5,10 @@
 | Project | Relift |
 | Company | Pixelcity |
 | Developer / owner | Jay |
-| Version | 0.4.0 (public, source-available) |
+| Version | 0.4.0 tree; the next tag is the first AGPL release |
 | Status | Engine + database auditing + host audit + codebase audit + attack threads
            + desktop app, with bounded proof-of-impact attacks and a coverage report |
-| License | Proprietary for now, open source later (see `LICENSE`) |
+| License | AGPL-3.0-or-later (see `LICENSE` and [`12-LICENSE.md`](12-LICENSE.md)) |
 
 ---
 
@@ -49,8 +49,8 @@ which of them have actually been run against a given target.
 
 1. **Jay** — primary. Runs it against Pixelcity infrastructure and a homelab.
 2. **Pixelcity engineers** — run it before shipping a service, read the report.
-3. **Future self / contributors** — after open-sourcing, need the catalogue and the
-   scope model to be obvious within ten minutes.
+3. **Contributors** — need the catalogue and the scope model to be obvious within
+   ten minutes.
 
 ## 5. Workstreams
 
@@ -129,10 +129,10 @@ which of them have actually been run against a given target.
 - **Exit criteria:** a hostile banner containing instructions cannot make the analyst
   emit a non-catalogue module or a shell string — covered by a test.
 
-### M5 — Open-source release (decision point)
+### M5 — Open-source release (done in this tree)
+- [x] Relicense under AGPL-3.0-or-later, with the rationale in `12-LICENSE.md`
+- [x] CONTRIBUTING with the "no tier-D modules" rule stated up front
 - [ ] External review of the authorisation gate
-- [ ] Relicense (Apache-2.0 or AGPL-3.0 — decision deferred to Jay)
-- [ ] CONTRIBUTING with the "no tier-D modules" rule stated up front
 - **Exit criteria:** a stranger can run the quickstart in ten minutes and cannot
   accidentally scan a host outside a scope file.
 

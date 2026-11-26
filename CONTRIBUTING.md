@@ -82,5 +82,5 @@ Bugs go to [Issues](https://github.com/jaylukdevelopment/relift/issues). Securit
 issues go through [`SECURITY.md`](SECURITY.md), never a public issue.
 
 By contributing you agree that your contribution is distributed under the
-repository's [LICENSE](LICENSE) and that the maintainer may relicense it with the
-rest of the project when the source-available terms change.
+repository's [LICENSE](LICENSE), AGPL-3.0-or-later. No copyright assignment or
+CLA is required.
